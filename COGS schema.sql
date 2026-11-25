@@ -24,7 +24,7 @@ DROP TABLE IF EXISTS `developer_record`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `developer_record` (
   `developer_id` int NOT NULL AUTO_INCREMENT,
-  `developer_name` varchar(32) DEFAULT NULL,
+  `developer_name` varchar(32) NOT NULL,
   PRIMARY KEY (`developer_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -47,10 +47,10 @@ DROP TABLE IF EXISTS `game_record`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `game_record` (
   `game_id` int NOT NULL AUTO_INCREMENT,
-  `game_name` varchar(255) DEFAULT NULL,
-  `genre` varchar(255) DEFAULT NULL,
+  `game_name` varchar(255) NOT NULL,
+  `genre` varchar(255) NOT NULL,
   `status` enum('Available','Unavailable') DEFAULT NULL,
-  `release_date` date DEFAULT NULL,
+  `release_date` date NOT NULL,
   `developer_id` int NOT NULL,
   PRIMARY KEY (`game_id`),
   KEY `developer_id` (`developer_id`),
@@ -76,9 +76,9 @@ DROP TABLE IF EXISTS `transaction_record`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `transaction_record` (
   `receipt_no` int NOT NULL AUTO_INCREMENT,
-  `purchase_date` date DEFAULT NULL,
+  `purchase_date` date NOT NULL,
   `payment_method` enum('e-wallet','card') DEFAULT NULL,
-  `game_price` decimal(6,2) DEFAULT NULL,
+  `game_price` decimal(6,2) NOT NULL,
   `transaction_status` enum('Completed','Ongoing','Cancelled') DEFAULT NULL,
   `steam_id` int NOT NULL,
   `game_id` int NOT NULL,
@@ -109,7 +109,7 @@ DROP TABLE IF EXISTS `user_favorites`;
 CREATE TABLE `user_favorites` (
   `steam_id` int NOT NULL,
   `game_id` int NOT NULL,
-  `date_added` date DEFAULT NULL,
+  `date_added` date NOT NULL,
   PRIMARY KEY (`steam_id`,`game_id`),
   KEY `game_id` (`game_id`),
   CONSTRAINT `user_favorites_ibfk_1` FOREIGN KEY (`steam_id`) REFERENCES `user_record` (`steam_id`),
@@ -137,7 +137,7 @@ CREATE TABLE `user_library` (
   `steam_id` int NOT NULL,
   `game_id` int NOT NULL,
   `lib_status` enum('Available','Unavailable') DEFAULT NULL,
-  `date_added` date DEFAULT NULL,
+  `date_added` date NOT NULL,
   PRIMARY KEY (`steam_id`,`game_id`),
   KEY `game_id` (`game_id`),
   CONSTRAINT `user_library_ibfk_1` FOREIGN KEY (`steam_id`) REFERENCES `user_record` (`steam_id`),
@@ -163,7 +163,7 @@ DROP TABLE IF EXISTS `user_record`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_record` (
   `steam_id` int NOT NULL AUTO_INCREMENT,
-  `username` varchar(32) DEFAULT NULL,
+  `username` varchar(32) NOT NULL,
   PRIMARY KEY (`steam_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -188,7 +188,7 @@ CREATE TABLE `user_wishlist` (
   `steam_id` int NOT NULL,
   `game_id` int NOT NULL,
   `priority` int DEFAULT NULL,
-  `date_added` date DEFAULT NULL,
+  `date_added` date NOT NULL,
   PRIMARY KEY (`steam_id`,`game_id`),
   KEY `game_id` (`game_id`),
   CONSTRAINT `user_wishlist_ibfk_1` FOREIGN KEY (`steam_id`) REFERENCES `user_record` (`steam_id`),
@@ -214,4 +214,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-25 11:53:54
+-- Dump completed on 2026-11-25 12:00:55
