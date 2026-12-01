@@ -41,9 +41,10 @@ ORDER BY published_count DESC, d.developer_name ASC;
 -- Only completed purchases are counted.
 SELECT u.steam_id, u.username,
        g.game_id, g.game_name, g.genre,
-       t.receipt_no, t.purchase_date, ul.lib_status
+       t.transaction_id, t.purchase_date, ul.lib_status
 FROM user_library ul
-JOIN transactions t ON t.steam_id = ul.steam_id AND t.game_id = ul.game_id
+JOIN transactions t ON t.steam_id = ul.steam_id
+JOIN transaction_detail td ON td.transaction_id = t.transaction_id AND td.game_id = ul.game_id
 JOIN games g        ON g.game_id  = ul.game_id
 JOIN users u        ON u.steam_id = ul.steam_id
 WHERE t.transaction_status = 'Completed'
@@ -51,9 +52,10 @@ WHERE t.transaction_status = 'Completed'
 ORDER BY u.username ASC, t.purchase_date ASC;
 
 -- Report total: number of games each user bought in the same dates
-SELECT u.steam_id, u.username, COUNT(*) AS games_owned
+SELECT u.steam_id, u.username, COUNT(DISTINCT ul.game_id) AS games_owned
 FROM user_library ul
-JOIN transactions t ON t.steam_id = ul.steam_id AND t.game_id = ul.game_id
+JOIN transactions t ON t.steam_id = ul.steam_id
+JOIN transaction_detail td ON td.transaction_id = t.transaction_id AND td.game_id = ul.game_id
 JOIN users u        ON u.steam_id = ul.steam_id
 WHERE t.transaction_status = 'Completed'
   AND t.purchase_date BETWEEN ? AND ?

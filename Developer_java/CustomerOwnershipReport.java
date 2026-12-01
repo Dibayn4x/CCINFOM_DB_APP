@@ -8,13 +8,14 @@ import java.util.List;
 public class CustomerOwnershipReport {
 
     public record Row(int steamId, String username, int gameId, String gameName, String genre,
-                      int receiptNo, LocalDate purchaseDate, String libStatus) {}
+                      int transactionId, LocalDate purchaseDate, String libStatus) {}
 
     public record Summary(int steamId, String username, int gamesOwned) {}
 
     private static final String FROM_WHERE =
           "FROM user_library ul "
-        + "JOIN transactions t ON t.steam_id = ul.steam_id AND t.game_id = ul.game_id "
+        + "JOIN transactions t ON t.steam_id = ul.steam_id "
+        + "JOIN transaction_detail td ON td.transaction_id = t.transaction_id AND td.game_id = ul.game_id "
         + "JOIN games g ON g.game_id = ul.game_id "
         + "JOIN users u ON u.steam_id = ul.steam_id "
         + "WHERE t.transaction_status = 'Completed' AND t.purchase_date BETWEEN ? AND ? ";
@@ -22,7 +23,7 @@ public class CustomerOwnershipReport {
     public List<Row> generate(LocalDate start, LocalDate end) throws SQLException {
         checkRange(start, end);
         String sql = "SELECT u.steam_id, u.username, g.game_id, g.game_name, g.genre, "
-                   + "t.receipt_no, t.purchase_date, ul.lib_status " + FROM_WHERE
+                   + "t.transaction_id, t.purchase_date, ul.lib_status " + FROM_WHERE
                    + "ORDER BY u.username ASC, t.purchase_date ASC";
         List<Row> out = new ArrayList<>();
         try (Connection c = DBConnection.get(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -32,7 +33,7 @@ public class CustomerOwnershipReport {
                 while (rs.next()) out.add(new Row(
                     rs.getInt("steam_id"), rs.getString("username"),
                     rs.getInt("game_id"), rs.getString("game_name"), rs.getString("genre"),
-                    rs.getInt("receipt_no"), rs.getDate("purchase_date").toLocalDate(),
+                    rs.getInt("transaction_id"), rs.getDate("purchase_date").toLocalDate(),
                     rs.getString("lib_status")));
             }
         }
@@ -42,7 +43,7 @@ public class CustomerOwnershipReport {
     // Number of games each user bought in the same dates
     public List<Summary> summary(LocalDate start, LocalDate end) throws SQLException {
         checkRange(start, end);
-        String sql = "SELECT u.steam_id, u.username, COUNT(*) AS games_owned " + FROM_WHERE
+        String sql = "SELECT u.steam_id, u.username, COUNT(DISTINCT ul.game_id) AS games_owned " + FROM_WHERE
                    + "GROUP BY u.steam_id, u.username ORDER BY games_owned DESC, u.username ASC";
         List<Summary> out = new ArrayList<>();
         try (Connection c = DBConnection.get(); PreparedStatement ps = c.prepareStatement(sql)) {

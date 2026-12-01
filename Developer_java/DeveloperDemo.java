@@ -42,7 +42,7 @@ public class DeveloperDemo {
         CustomerOwnershipReport report = new CustomerOwnershipReport();
         LocalDate s = LocalDate.of(2024, 1, 1), e = LocalDate.of(2025, 12, 31);
         report.generate(s, e).forEach(r -> System.out.printf("%-15s %-16s %-11s #%d %s%n",
-            r.username(), r.gameName(), r.genre(), r.receiptNo(), r.purchaseDate()));
+            r.username(), r.gameName(), r.genre(), r.transactionId(), r.purchaseDate()));
         System.out.println("-- summary --");
         report.summary(s, e).forEach(x -> System.out.println(x.username() + ": " + x.gamesOwned()));
         attempt("report with start > end", () -> report.generate(e, s));
