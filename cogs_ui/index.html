@@ -182,6 +182,10 @@
       <button class="btn small" id="uCancel" hidden>Cancel</button>
     </div>
     <div class="msg" id="userMsg" role="status"></div>
+    <div class="user-form">
+    <div class="field"><label for="userSearch">Search</label>
+      <input id="userSearch" placeholder="Steam ID or username" autocomplete="off"></div>
+    </div>
     <div id="userProfile"></div>
     <div id="userTable"></div>
   </div>
@@ -318,7 +322,8 @@
   async function renderUsers() {
     try {
       const sort = document.getElementById('userSort').value;
-      const users = await api('/api/users?sort=' + sort);
+      const q = encodeURIComponent(document.getElementById('userSearch').value.trim());
+      const users = await api('/api/users?sort=' + sort + '&q=' + q);
       document.getElementById('userTable').innerHTML = buildTable(users, [
         ['Steam ID', u => u.steam_id],
         ['Username', u => esc(u.username)],
@@ -331,6 +336,10 @@
   }
 
   document.getElementById('userSort').addEventListener('change', renderUsers);
+  let searchTimer;
+  document.getElementById('userSearch').addEventListener('input', () => {
+    clearTimeout(searchTimer); searchTimer = setTimeout(renderUsers, 250);
+  });
 
   document.getElementById('uSave').addEventListener('click', async () => {
     const steam_id = Number(document.getElementById('uSteamId').value);

@@ -8,16 +8,22 @@ function validate(steam_id, username) {
   return null;
 }
 
-// List (default A-Z by username)
+// List (default A-Z by username). Optional ?q= searches steam_id or username.
 router.get('/', async (req, res) => {
   const dir = req.query.sort === 'desc' ? 'DESC' : 'ASC';
+  const q = (req.query.q || '').trim();
   try {
-    const [rows] = await db.query(`SELECT steam_id, username FROM users ORDER BY username ${dir}`);
+    const [rows] = q
+      ? await db.query(
+          `SELECT steam_id, username FROM users
+           WHERE CAST(steam_id AS CHAR) LIKE ? OR username LIKE ?
+           ORDER BY username ${dir}`, [`%${q}%`, `%${q}%`])
+      : await db.query(`SELECT steam_id, username FROM users ORDER BY username ${dir}`);
     res.json(rows);
   } catch (e) { res.status(500).json({ error: 'Could not load users.' }); }
 });
 
-// View profileee
+// View profile
 router.get('/:id', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT steam_id, username FROM users WHERE steam_id = ?', [req.params.id]);
@@ -26,7 +32,7 @@ router.get('/:id', async (req, res) => {
   } catch (e) { res.status(500).json({ error: 'Could not load profile.' }); }
 });
 
-// Add userr
+// Add
 router.post('/', async (req, res) => {
   const steam_id = Number(req.body.steam_id);
   const username = (req.body.username || '').trim();
@@ -41,7 +47,7 @@ router.post('/', async (req, res) => {
   }
 });
 
-// Updates the display name 
+// Update display name (steam_id cannot change)
 router.put('/:id', async (req, res) => {
   const username = (req.body.username || '').trim();
   const err = validate(Number(req.params.id), username);
