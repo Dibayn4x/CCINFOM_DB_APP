@@ -17,6 +17,8 @@
     --text: #ffffff;
   }
   * { box-sizing: border-box; }
+  html { background: #12154a; }
+  .nowrap { white-space: nowrap; }
   body {
     margin: 0; min-height: 100vh; color: var(--text);
     font-family: 'Rajdhani', sans-serif; font-size: 18px;
@@ -24,11 +26,12 @@
       repeating-linear-gradient(90deg, rgba(214,28,214,.25) 0 2px, transparent 2px 90px) bottom/100% 35% no-repeat,
       repeating-linear-gradient(0deg, rgba(214,28,214,.25) 0 2px, transparent 2px 50px) bottom/100% 35% no-repeat,
       linear-gradient(#1a0f2e, #12154a);
+    background-attachment: fixed;
   }
-  h1, h2, .btn, .label { font-family: 'Silkscreen', 'Rajdhani', sans-serif; }
+  h1, h2, h3, .btn, .label { font-family: 'Silkscreen', 'Rajdhani', sans-serif; }
 
   /* Screen switching: only the .active screen is visible */
-  .screen { display: none; min-height: 100vh; padding: 32px 48px; }
+  .screen { display: none; min-height: 100vh; padding: 32px 48px 110px; }
   .screen.active { display: block; }
 
   .btn {
@@ -52,11 +55,13 @@
   .form label { display: block; margin: 16px 0 6px; font-size: 22px; }
   .form .row { display: flex; gap: 16px; justify-content: center; margin-top: 28px; }
   .error { color: #ff8fa3; min-height: 24px; text-align: center; margin-top: 12px; }
+  .hint { color: var(--pink); font-size: 15px; text-align: center; margin-top: 8px; }
 
   /* MAIN MENU */
   .welcome { background: var(--pink); color: var(--purple); font-family: 'Silkscreen'; padding: 18px 24px; border-radius: 16px; max-width: 420px; }
-  .menu { display: flex; flex-direction: column; gap: 18px; width: min(420px, 100%); margin: 40px auto 0; }
-  .menu .btn { padding: 26px; font-size: 24px; }
+  .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: min(760px, 100%); margin: 40px auto 0; }
+  .menu .btn { padding: 22px; font-size: 22px; }
+  .menu .wide { grid-column: 1 / -1; }
 
   /* Inner pages */
   .page-head { display: flex; align-items: center; gap: 24px; }
@@ -64,30 +69,39 @@
   .page-head hr { flex: 1; border: 0; border-top: 1px solid #fff; }
   .panel {
     background: var(--panel); border: 2px dashed var(--pink); border-radius: 24px;
-    padding: 24px; margin-top: 24px; max-width: 1000px; min-height: 420px;
+    padding: 24px; margin-top: 24px; max-width: 1100px; min-height: 420px;
   }
-  .filter-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; position: fixed; top: 24px; right: 24px; background: var(--panel); border-radius: 999px; padding: 8px 16px; box-shadow: 0 0 16px rgba(0,0,0,.5); }
+  .panel h3 { margin: 0 0 12px; font-size: 18px; color: var(--pink); }
+  .filter-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; position: fixed; top: 24px; right: 24px; background: var(--panel); border-radius: 999px; padding: 8px 16px; box-shadow: 0 0 16px rgba(0,0,0,.5); z-index: 5; }
   .filter-bar .label { font-size: 20px; }
   .back { margin-top: 24px; position: fixed; bottom: 24px; right: 24px; }
 
   table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 20px; border-bottom: 1px solid rgba(232,162,236,.25); }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid rgba(232,162,236,.25); vertical-align: middle; }
   th { font-family: 'Silkscreen'; font-size: 14px; color: var(--pink); }
+  tfoot td { font-weight: 700; color: var(--pink); border-bottom: 0; }
   .empty { color: var(--pink); padding: 24px 0; }
 
-  /* USER MANAGEMENT */
+  /* FORMS (shared by every screen) */
   .user-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
   .user-form .field { flex: 1 1 160px; }
   .user-form label { display: block; font-size: 16px; margin-bottom: 4px; }
-  .user-form input:disabled { opacity: .55; }
+  .user-form input:disabled, .user-form select:disabled { opacity: .55; }
+  .user-form select { width: 100%; border-radius: 14px; padding: 12px 16px; }
   .btn.small { padding: 8px 18px; font-size: 14px; }
   .btn.danger { background: #a3174f; }
   .btn.danger:hover { background: #d61c6b; }
+  .btn.ghost { background: transparent; border: 2px solid var(--pink); }
   .msg { min-height: 24px; margin-bottom: 8px; color: var(--pink); }
   .msg.error { color: #ff8fa3; }
   .profile { border: 1px solid var(--pink); border-radius: 16px; padding: 14px 20px; margin-bottom: 16px; }
-  td.actions { display: flex; gap: 8px; }
-
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  td select { border-radius: 999px; padding: 6px 14px; width: auto; }
+  .tag { display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  .tag.on { background: #2f8f5b; }
+  .tag.off { background: #a3174f; }
+  .divider { border: 0; border-top: 1px dashed rgba(232,162,236,.5); margin: 28px 0; }
+  .note { color: var(--pink); font-size: 15px; margin: -8px 0 16px; }
 </style>
 </head>
 <body>
@@ -98,13 +112,14 @@
   <div class="tagline">Your personal Steam library management system</div>
   <div class="form">
     <label for="userId">User-ID</label>
-    <input id="userId" autocomplete="off">
+    <input id="userId" autocomplete="off" inputmode="numeric">
     <label for="password">Password</label>
     <input id="password" type="password">
     <div class="row">
       <button class="btn" id="signInBtn">Sign in</button>
     </div>
     <div class="error" id="loginError" role="alert"></div>
+    <div class="hint">Use a Steam ID from the users table, e.g. 1001. Any password works for now.</div>
   </div>
 </section>
 
@@ -113,10 +128,13 @@
   <div class="welcome" id="welcomeText">Welcome user,</div>
   <div class="menu">
     <button class="btn" data-go="library">View library</button>
+    <button class="btn" data-go="favorites">Favorites</button>
+    <button class="btn" data-go="wishlist">Wishlist</button>
+    <button class="btn" data-go="games">Games</button>
+    <button class="btn" data-go="developers">Developers</button>
     <button class="btn" data-go="transactions">Transactions</button>
-    <button class="btn" data-go="topgames">Top games</button>
     <button class="btn" data-go="users">Users</button>
-    <button class="btn" id="signOutBtn">Sign out</button>
+    <button class="btn wide" id="signOutBtn">Sign out</button>
   </div>
 </section>
 
@@ -125,40 +143,129 @@
   <div class="page-head"><h2>Library</h2><hr></div>
   <div class="panel">
     <div class="filter-bar">
-      <span class="label">Filter:</span>
-      <select id="libraryFilter" aria-label="Library filter">
+      <span class="label">Order:</span>
+      <select id="libraryFilter" aria-label="Library order">
         <option value="alpha">Alphabetical</option>
         <option value="date">Date added</option>
       </select>
     </div>
+
+    <h3>Add a purchased game</h3>
+    <div class="user-form">
+      <div class="field"><label for="libGame">Game</label><select id="libGame"></select></div>
+      <div class="field"><label for="libDate">Date added (blank = today)</label><input id="libDate" type="date"></div>
+      <button class="btn small" id="libAdd">Add to library</button>
+    </div>
+
+    <h3>Filter by date added</h3>
+    <div class="user-form">
+      <div class="field"><label for="libFrom">From</label><input id="libFrom" type="date"></div>
+      <div class="field"><label for="libTo">To</label><input id="libTo" type="date"></div>
+      <button class="btn small" id="libFilterBtn">Filter</button>
+      <button class="btn small ghost" id="libClear">Clear</button>
+    </div>
+
+    <div class="msg" id="libMsg" role="status"></div>
     <div id="libraryTable"></div>
   </div>
   <button class="btn back" data-go="menu">Back to menu</button>
 </section>
 
-<!-- TRANSACTIONS -->
-<section id="transactions" class="screen">
-  <div class="page-head"><h2>Transactions</h2><hr></div>
+<!-- FAVORITES -->
+<section id="favorites" class="screen">
+  <div class="page-head"><h2>Favorites</h2><hr></div>
   <div class="panel">
-    <div class="filter-bar">
-      <span class="label">Filter:</span>
-      <select id="transactionFilter" aria-label="Transaction filter">
-        <option value="all">All</option>
-        <option value="Completed">Completed</option>
-        <option value="Pending">Pending</option>
-        <option value="Cancelled">Cancelled</option>
-      </select>
+    <div class="user-form">
+      <div class="field"><label for="favGame">Game from your library</label><select id="favGame"></select></div>
+      <div class="field"><label for="favDate">Date added (blank = today)</label><input id="favDate" type="date"></div>
+      <button class="btn small" id="favSave">Add favorite</button>
+      <button class="btn small" id="favCancel" hidden>Cancel</button>
     </div>
-    <div id="transactionTable"></div>
+    <div class="msg" id="favMsg" role="status"></div>
+    <div id="favTable"></div>
   </div>
   <button class="btn back" data-go="menu">Back to menu</button>
 </section>
 
-<!-- TOP GAMES -->
-<section id="topgames" class="screen">
-  <div class="page-head"><h2>Top games</h2><hr></div>
+<!-- WISHLIST -->
+<section id="wishlist" class="screen">
+  <div class="page-head"><h2>Wishlist</h2><hr></div>
   <div class="panel">
-    <div id="topTable"></div>
+    <div class="filter-bar">
+      <span class="label">Order:</span>
+      <select id="wishOrder" aria-label="Wishlist order">
+        <option value="priority">Priority</option>
+        <option value="alpha">Alphabetical</option>
+      </select>
+    </div>
+    <div class="user-form">
+      <div class="field"><label for="wishGame">Game you don't own yet</label><select id="wishGame"></select></div>
+      <div class="field"><label for="wishPriority">Priority</label>
+        <select id="wishPriority">
+          <option value="1">1 - want the most</option><option value="2">2</option>
+          <option value="3" selected>3</option><option value="4">4</option>
+          <option value="5">5 - want the least</option>
+        </select>
+      </div>
+      <button class="btn small" id="wishAdd">Add to wishlist</button>
+    </div>
+    <div class="note">Change a priority straight from the table.</div>
+    <div class="msg" id="wishMsg" role="status"></div>
+    <div id="wishTable"></div>
+  </div>
+  <button class="btn back" data-go="menu">Back to menu</button>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="screen">
+  <div class="page-head"><h2>Games</h2><hr></div>
+  <div class="panel">
+    <div class="filter-bar">
+      <span class="label">Release date:</span>
+      <select id="gameOrder" aria-label="Game order">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
+    </div>
+    <h3>Add a game</h3>
+    <div class="user-form">
+      <div class="field"><label for="gId">Game ID</label><input id="gId" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="gName">Game name</label><input id="gName" maxlength="100" autocomplete="off"></div>
+      <div class="field"><label for="gDev">Developer</label><select id="gDev"></select></div>
+      <div class="field"><label for="gGenre">Genre</label><input id="gGenre" maxlength="50" autocomplete="off"></div>
+      <div class="field"><label for="gStatus">Status</label>
+        <select id="gStatus"><option>Available</option><option>Unavailable</option></select></div>
+      <div class="field"><label for="gRelease">Release date</label><input id="gRelease" type="date"></div>
+      <button class="btn small" id="gAdd">Add game</button>
+    </div>
+    <div class="note">"Remove from libraries" only works on Unavailable games.</div>
+    <div class="msg" id="gameMsg" role="status"></div>
+    <div id="gameTable"></div>
+  </div>
+  <button class="btn back" data-go="menu">Back to menu</button>
+</section>
+
+<!-- DEVELOPERS -->
+<section id="developers" class="screen">
+  <div class="page-head"><h2>Developers</h2><hr></div>
+  <div class="panel">
+    <div class="filter-bar">
+      <span class="label">Order:</span>
+      <select id="devOrder" aria-label="Developer order">
+        <option value="alpha">A to Z</option>
+        <option value="published">Most published</option>
+      </select>
+    </div>
+    <div class="user-form">
+      <div class="field"><label for="devIdIn">Developer ID</label><input id="devIdIn" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="devNameIn">Developer name</label><input id="devNameIn" maxlength="100" autocomplete="off"></div>
+      <div class="field"><label for="devSteamIn">Linked Steam ID (optional)</label><input id="devSteamIn" inputmode="numeric" autocomplete="off"></div>
+      <button class="btn small" id="devSave">Add developer</button>
+      <button class="btn small" id="devCancel" hidden>Cancel</button>
+    </div>
+    <div class="msg" id="devMsg" role="status"></div>
+    <div id="devProfile"></div>
+    <div id="devTable"></div>
   </div>
   <button class="btn back" data-go="menu">Back to menu</button>
 </section>
@@ -183,8 +290,8 @@
     </div>
     <div class="msg" id="userMsg" role="status"></div>
     <div class="user-form">
-    <div class="field"><label for="userSearch">Search</label>
-      <input id="userSearch" placeholder="Steam ID or username" autocomplete="off"></div>
+      <div class="field"><label for="userSearch">Search</label>
+        <input id="userSearch" placeholder="Steam ID or username" autocomplete="off"></div>
     </div>
     <div id="userProfile"></div>
     <div id="userTable"></div>
@@ -193,49 +300,60 @@
 </section>
 
 <script>
-  // ---------- TEST DATA TINGZ ----------
-  const mockLibrary = [
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-    { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
-    { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
-    { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-  ];
+  let currentUser = null;   // { steam_id, username } after signing in
 
-  const mockTransactions = [
-    { receipt_no: 1001, game_name: 'Hollow Knight', purchase_date: '2023-03-14', payment_method: 'Credit Card', game_price: 350.00, transaction_status: 'Completed' },
-    { receipt_no: 1002, game_name: 'Celeste', purchase_date: '2025-02-02', payment_method: 'GCash', game_price: 200.00, transaction_status: 'Pending' },
-    { receipt_no: 1003, game_name: 'Stardew Valley', purchase_date: '2024-12-25', payment_method: 'PayPal', game_price: 300.00, transaction_status: 'Cancelled' },
-  ];
+  // ---------- SMALL HELPERS ----------
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const peso = n => 'P' + n.toLocaleString('en-PH', { minimumFractionDigits: 2 });
+  const day = d => `<span class="nowrap">${esc(d)}</span>`;
+  const tag = s => `<span class="tag ${s === 'Available' ? 'on' : 'off'}">${esc(s)}</span>`;
 
-  const mockTopGames = [
-    { game_name: 'Stardew Valley', developer_name: 'ConcernedApe', total_sales: 456, total_earnings: 696969.00 },
-    { game_name: 'Hollow Knight', developer_name: 'Team Cherry', total_sales: 123, total_earnings: 676767.00 },
-    { game_name: 'Celeste', developer_name: 'Maddy Makes Games', total_sales: 100, total_earnings: 1126.00 },
-  ];
+  // Talks to the Java server. Shows the server's error message if something fails.
+  async function api(url, opts = {}) {
+    const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Request failed.');
+    return data;
+  }
+  const send = (url, method, body) => api(url, { method, body: body ? JSON.stringify(body) : undefined });
 
-  let currentUser = null;
+  // Shows a message under a form (red if it's an error)
+  function say(id, text, isError) {
+    const m = $(id);
+    m.textContent = text || '';
+    m.className = 'msg' + (isError ? ' error' : '');
+  }
+
+  // Builds a table from rows + a list of [header, fn(row)] columns.
+  function buildTable(rows, columns, footer) {
+    if (rows.length === 0) return '<div class="empty">Nothing to show yet.</div>';
+    const head = columns.map(c => `<th>${c[0]}</th>`).join('');
+    const body = rows.map(r => `<tr>${columns.map(c => `<td>${c[1](r)}</td>`).join('')}</tr>`).join('');
+    const foot = footer ? `<tfoot><tr><td colspan="${columns.length}">${footer}</td></tr></tfoot>` : '';
+    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+  }
+
+  // Fills a <select> with games
+  function fillGames(selectId, games, emptyText) {
+    const s = $(selectId);
+    games.sort((a, b) => a.game_name.localeCompare(b.game_name));
+    s.innerHTML = games.length
+      ? games.map(g => `<option value="${g.game_id}">${esc(g.game_name)}</option>`).join('')
+      : `<option value="">${emptyText}</option>`;
+    s.disabled = games.length === 0;
+  }
 
   // ---------- SCREEN SWITCHING ----------
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if (id === 'library') renderLibrary();
-    if (id === 'transactions') renderTransactions();
-    if (id === 'topgames') renderTopGames();
+    $(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'library') { say('libMsg'); renderLibrary(); }
+    if (id === 'favorites') { say('favMsg'); resetFavForm(); renderFavorites(); }
+    if (id === 'wishlist') { say('wishMsg'); renderWishlist(); }
+    if (id === 'games') { say('gameMsg'); renderGames(); }
+    if (id === 'developers') { say('devMsg'); resetDevForm(); $('devProfile').innerHTML = ''; renderDevelopers(); }
     if (id === 'users') renderUsers();
   }
 
@@ -243,88 +361,346 @@
     btn.addEventListener('click', () => showScreen(btn.dataset.go));
   });
 
-  // ---------- TABLE HELPER ----------
-  // Builds a table from rows + a list of [header, fn(row)] columns.
-  function buildTable(rows, columns) {
-    if (rows.length === 0) return '<div class="empty">Nothing to show yet.</div>';
-    const head = columns.map(c => `<th>${c[0]}</th>`).join('');
-    const body = rows.map(r => `<tr>${columns.map(c => `<td>${c[1](r)}</td>`).join('')}</tr>`).join('');
-    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  // =====================================================================
+  // LIBRARY (all members)
+  // =====================================================================
+  let libRange = null;   // { start, end } when the date filter is on
+
+  async function renderLibrary() {
+    try {
+      const id = currentUser.steam_id;
+      let url = '/api/library/' + id + '?order=' + $('libraryFilter').value;
+      if (libRange) url = '/api/library/' + id + '?start=' + libRange.start + '&end=' + libRange.end;
+      const rows = await api(url);
+      $('libraryTable').innerHTML = buildTable(rows, [
+        ['Game', r => esc(r.game_name)],
+        ['Genre', r => esc(r.genre)],
+        ['Date added', r => day(r.date_added)],
+        ['Status', r => tag(r.lib_status)],
+        ['', r => `<div class="actions">
+          <button class="btn small" data-act="status" data-id="${r.game_id}" data-to="${r.lib_status === 'Available' ? 'Unavailable' : 'Available'}">
+            Mark ${r.lib_status === 'Available' ? 'Unavailable' : 'Available'}</button>
+          <button class="btn small danger" data-act="del" data-id="${r.game_id}" data-name="${esc(r.game_name)}">Remove</button></div>`],
+      ], libRange ? `Showing games added from ${libRange.start} to ${libRange.end}` : '');
+
+      // games you can still add: Available and not owned yet
+      const [all, owned] = await Promise.all([api('/api/games'), api('/api/library/' + id)]);
+      const ownedIds = new Set(owned.map(o => o.game_id));
+      fillGames('libGame', all.filter(g => g.status === 'Available' && !ownedIds.has(g.game_id)), 'You own every available game');
+    } catch (e) { say('libMsg', e.message, true); }
   }
 
-  const peso = n => 'P' + n.toLocaleString('en-PH', { minimumFractionDigits: 2 });
+  $('libraryFilter').addEventListener('change', () => { libRange = null; renderLibrary(); });
 
-  // ---------- RENDERERS ----------
-  function renderLibrary() {
-    const mode = document.getElementById('libraryFilter').value;
-    const rows = [...mockLibrary];
-    if (mode === 'alpha') rows.sort((a, b) => a.game_name.localeCompare(b.game_name));
-    if (mode === 'date') rows.sort((a, b) => b.date_added.localeCompare(a.date_added));
-    document.getElementById('libraryTable').innerHTML = buildTable(rows, [
-      ['Game', r => r.game_name],
-      ['Genre', r => r.genre],
-      ['Date added', r => r.date_added],
-      ['Status', r => r.lib_status],
-    ]);
+  $('libAdd').addEventListener('click', async () => {
+    try {
+      await send('/api/library', 'POST', { steam_id: currentUser.steam_id, game_id: $('libGame').value, date_added: $('libDate').value });
+      say('libMsg', 'Game added to your library.');
+      $('libDate').value = '';
+      renderLibrary();
+    } catch (e) { say('libMsg', e.message, true); }
+  });
+
+  $('libFilterBtn').addEventListener('click', () => {
+    if (!$('libFrom').value || !$('libTo').value) return say('libMsg', 'Pick both a From and a To date.', true);
+    libRange = { start: $('libFrom').value, end: $('libTo').value };
+    say('libMsg'); renderLibrary();
+  });
+
+  $('libClear').addEventListener('click', () => {
+    libRange = null; $('libFrom').value = ''; $('libTo').value = '';
+    say('libMsg'); renderLibrary();
+  });
+
+  $('libraryTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    try {
+      if (b.dataset.act === 'status') {
+        await send('/api/library/' + currentUser.steam_id + '/' + b.dataset.id, 'PUT', { lib_status: b.dataset.to });
+        say('libMsg', 'Status changed to ' + b.dataset.to + '.');
+      } else {
+        if (!confirm('Remove ' + b.dataset.name + ' from your library?')) return;
+        await send('/api/library/' + currentUser.steam_id + '/' + b.dataset.id, 'DELETE');
+        say('libMsg', b.dataset.name + ' removed.');
+      }
+      renderLibrary();
+    } catch (err) { say('libMsg', err.message, true); }
+  });
+
+  // =====================================================================
+  // FAVORITES (all members)
+  // =====================================================================
+  let favEditing = null;   // game_id when changing a date
+
+  function resetFavForm() {
+    favEditing = null;
+    $('favDate').value = '';
+    $('favSave').textContent = 'Add favorite';
+    $('favCancel').hidden = true;
   }
 
-  function renderTransactions() {
-    const status = document.getElementById('transactionFilter').value;
-    const rows = mockTransactions.filter(t => status === 'all' || t.transaction_status === status);
-    document.getElementById('transactionTable').innerHTML = buildTable(rows, [
-      ['Receipt', r => r.receipt_no],
-      ['Game', r => r.game_name],
-      ['Date', r => r.purchase_date],
-      ['Payment', r => r.payment_method],
-      ['Price', r => peso(r.game_price)],
-      ['Status', r => r.transaction_status],
-    ]);
+  async function renderFavorites() {
+    try {
+      const id = currentUser.steam_id;
+      const rows = await api('/api/favorites/' + id);
+      $('favTable').innerHTML = buildTable(rows, [
+        ['Game', r => esc(r.game_name)],
+        ['Genre', r => esc(r.genre)],
+        ['Date added', r => day(r.date_added)],
+        ['', r => `<div class="actions">
+          <button class="btn small" data-act="date" data-id="${r.game_id}" data-name="${esc(r.game_name)}" data-date="${r.date_added}">Change date</button>
+          <button class="btn small danger" data-act="del" data-id="${r.game_id}" data-name="${esc(r.game_name)}">Remove</button></div>`],
+      ]);
+      if (!favEditing) {
+        // games you can favorite: in your library and not a favorite yet
+        const owned = await api('/api/library/' + id);
+        const favIds = new Set(rows.map(r => r.game_id));
+        fillGames('favGame', owned.filter(g => !favIds.has(g.game_id)), 'No more games to favorite');
+      }
+    } catch (e) { say('favMsg', e.message, true); }
   }
 
-  function renderTopGames() {
-    const rows = [...mockTopGames].sort((a, b) => b.total_sales - a.total_sales);
-    document.getElementById('topTable').innerHTML = buildTable(rows, [
-      ['Game', r => r.game_name],
-      ['Developer', r => r.developer_name],
-      ['Sales', r => r.total_sales],
-      ['Earnings', r => peso(r.total_earnings)],
-    ]);
+  $('favSave').addEventListener('click', async () => {
+    try {
+      if (favEditing) {
+        await send('/api/favorites/' + currentUser.steam_id + '/' + favEditing, 'PUT', { date_added: $('favDate').value });
+        say('favMsg', 'Date updated.');
+      } else {
+        await send('/api/favorites', 'POST', { steam_id: currentUser.steam_id, game_id: $('favGame').value, date_added: $('favDate').value });
+        say('favMsg', 'Added to favorites.');
+      }
+      resetFavForm();
+      renderFavorites();
+    } catch (e) { say('favMsg', e.message, true); }
+  });
+
+  $('favCancel').addEventListener('click', () => { resetFavForm(); say('favMsg'); renderFavorites(); });
+
+  $('favTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'date') {
+      favEditing = b.dataset.id;
+      $('favGame').innerHTML = `<option>${b.dataset.name}</option>`;
+      $('favGame').disabled = true;
+      $('favDate').value = b.dataset.date;
+      $('favSave').textContent = 'Save date';
+      $('favCancel').hidden = false;
+      $('favDate').focus();
+      return;
+    }
+    try {
+      if (!confirm('Remove ' + b.dataset.name + ' from favorites?')) return;
+      await send('/api/favorites/' + currentUser.steam_id + '/' + b.dataset.id, 'DELETE');
+      say('favMsg', b.dataset.name + ' removed from favorites.');
+      resetFavForm();
+      renderFavorites();
+    } catch (err) { say('favMsg', err.message, true); }
+  });
+
+  // =====================================================================
+  // WISHLIST (all members)
+  // =====================================================================
+  async function renderWishlist() {
+    try {
+      const id = currentUser.steam_id;
+      const rows = await api('/api/wishlist/' + id + '?order=' + $('wishOrder').value);
+      const options = p => [1,2,3,4,5].map(n => `<option ${n === p ? 'selected' : ''}>${n}</option>`).join('');
+      $('wishTable').innerHTML = buildTable(rows, [
+        ['Priority', r => `<select data-id="${r.game_id}" aria-label="Priority for ${esc(r.game_name)}">${options(r.priority)}</select>`],
+        ['Game', r => esc(r.game_name)],
+        ['Genre', r => esc(r.genre)],
+        ['Date added', r => day(r.date_added)],
+        ['', r => `<button class="btn small danger" data-id="${r.game_id}" data-name="${esc(r.game_name)}">Remove</button>`],
+      ]);
+      // games you can wishlist: not owned and not on the wishlist yet
+      const [all, owned] = await Promise.all([api('/api/games'), api('/api/library/' + id)]);
+      const skip = new Set([...owned.map(o => o.game_id), ...rows.map(r => r.game_id)]);
+      fillGames('wishGame', all.filter(g => !skip.has(g.game_id)), 'No more games to add');
+    } catch (e) { say('wishMsg', e.message, true); }
   }
 
-  document.getElementById('libraryFilter').addEventListener('change', renderLibrary);
-  document.getElementById('transactionFilter').addEventListener('change', renderTransactions);
+  $('wishOrder').addEventListener('change', renderWishlist);
 
-  // ---------- USER MANAGEMENT (talks to the Express API) ----------
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('wishAdd').addEventListener('click', async () => {
+    try {
+      await send('/api/wishlist', 'POST', { steam_id: currentUser.steam_id, game_id: $('wishGame').value, priority: $('wishPriority').value });
+      say('wishMsg', 'Added to wishlist.');
+      renderWishlist();
+    } catch (e) { say('wishMsg', e.message, true); }
+  });
 
-  async function api(url, opts = {}) {
-    const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Request failed.');
-    return data;
+  $('wishTable').addEventListener('change', async e => {
+    const s = e.target.closest('select[data-id]');
+    if (!s) return;
+    try {
+      await send('/api/wishlist/' + currentUser.steam_id + '/' + s.dataset.id, 'PUT', { priority: s.value });
+      say('wishMsg', 'Priority updated.');
+      renderWishlist();
+    } catch (err) { say('wishMsg', err.message, true); }
+  });
+
+  $('wishTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    try {
+      if (!confirm('Remove ' + b.dataset.name + ' from your wishlist?')) return;
+      await send('/api/wishlist/' + currentUser.steam_id + '/' + b.dataset.id, 'DELETE');
+      say('wishMsg', b.dataset.name + ' removed from wishlist.');
+      renderWishlist();
+    } catch (err) { say('wishMsg', err.message, true); }
+  });
+
+  // =====================================================================
+  // GAMES (Aninias)
+  // =====================================================================
+  async function renderGames() {
+    try {
+      const [rows, devs] = await Promise.all([
+        api('/api/games?order=' + $('gameOrder').value), api('/api/developers')]);
+      $('gDev').innerHTML = devs.map(d => `<option value="${d.developer_id}">${esc(d.developer_name)}</option>`).join('');
+      $('gameTable').innerHTML = buildTable(rows, [
+        ['ID', r => r.game_id],
+        ['Game', r => esc(r.game_name)],
+        ['Developer', r => esc(r.developer_name)],
+        ['Genre', r => esc(r.genre)],
+        ['Released', r => day(r.release_date)],
+        ['Status', r => tag(r.status)],
+        ['', r => `<div class="actions">
+          <button class="btn small" data-act="status" data-id="${r.game_id}" data-to="${r.status === 'Available' ? 'Unavailable' : 'Available'}">
+            Mark ${r.status === 'Available' ? 'Unavailable' : 'Available'}</button>
+          ${r.status === 'Unavailable' ? `<button class="btn small danger" data-act="purge" data-id="${r.game_id}" data-name="${esc(r.game_name)}">Remove from libraries</button>` : ''}
+          </div>`],
+      ]);
+    } catch (e) { say('gameMsg', e.message, true); }
   }
 
+  $('gameOrder').addEventListener('change', renderGames);
+
+  $('gAdd').addEventListener('click', async () => {
+    try {
+      await send('/api/games', 'POST', {
+        game_id: $('gId').value, developer_id: $('gDev').value, game_name: $('gName').value,
+        genre: $('gGenre').value, status: $('gStatus').value, release_date: $('gRelease').value });
+      say('gameMsg', 'Game added.');
+      ['gId', 'gName', 'gGenre', 'gRelease'].forEach(i => $(i).value = '');
+      renderGames();
+    } catch (e) { say('gameMsg', e.message, true); }
+  });
+
+  $('gameTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    try {
+      if (b.dataset.act === 'status') {
+        await send('/api/games/' + b.dataset.id + '/status', 'PUT', { status: b.dataset.to });
+        say('gameMsg', 'Status changed to ' + b.dataset.to + '.');
+      } else {
+        if (!confirm('Remove ' + b.dataset.name + ' from every user\'s library?')) return;
+        const r = await send('/api/games/' + b.dataset.id + '/libraries', 'DELETE');
+        say('gameMsg', b.dataset.name + ' removed from ' + r.removed + ' librar' + (r.removed === 1 ? 'y.' : 'ies.'));
+      }
+      renderGames();
+    } catch (err) { say('gameMsg', err.message, true); }
+  });
+
+  // =====================================================================
+  // DEVELOPERS (Banzon)
+  // =====================================================================
+  let devEditing = null;
+
+  function resetDevForm() {
+    devEditing = null;
+    ['devIdIn', 'devNameIn', 'devSteamIn'].forEach(i => { $(i).value = ''; $(i).disabled = false; });
+    $('devSave').textContent = 'Add developer';
+    $('devCancel').hidden = true;
+  }
+
+  async function renderDevelopers() {
+    try {
+      const order = $('devOrder').value;
+      const rows = await api('/api/developers?order=' + order);
+      const cols = [
+        ['ID', r => r.developer_id],
+        ['Developer', r => esc(r.developer_name)],
+        ['Linked user', r => r.steam_id ?? '-'],
+      ];
+      if (order === 'published') cols.push(['Games published', r => r.published_count]);
+      cols.push(['', r => `<div class="actions">
+          <button class="btn small" data-act="view" data-id="${r.developer_id}">View</button>
+          <button class="btn small" data-act="edit" data-id="${r.developer_id}" data-name="${esc(r.developer_name)}" data-steam="${r.steam_id ?? ''}">Rename</button>
+          <button class="btn small danger" data-act="del" data-id="${r.developer_id}">Delete</button></div>`]);
+      $('devTable').innerHTML = buildTable(rows, cols);
+    } catch (e) { say('devMsg', e.message, true); }
+  }
+
+  $('devOrder').addEventListener('change', renderDevelopers);
+
+  $('devSave').addEventListener('click', async () => {
+    try {
+      if (devEditing) {
+        await send('/api/developers/' + devEditing, 'PUT', { developer_name: $('devNameIn').value });
+        say('devMsg', 'Developer renamed.');
+      } else {
+        await send('/api/developers', 'POST', { developer_id: $('devIdIn').value, developer_name: $('devNameIn').value, steam_id: $('devSteamIn').value });
+        say('devMsg', 'Developer added.');
+      }
+      resetDevForm();
+      renderDevelopers();
+    } catch (e) { say('devMsg', e.message, true); }
+  });
+
+  $('devCancel').addEventListener('click', () => { resetDevForm(); say('devMsg'); });
+
+  $('devTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const id = b.dataset.id;
+    try {
+      if (b.dataset.act === 'view') {
+        const d = await api('/api/developers/' + id);
+        const games = d.games.length ? d.games.map(g => `${g.game_id} - ${esc(g.game_name)}`).join('<br>') : 'No games yet.';
+        $('devProfile').innerHTML = `<div class="profile"><strong>${esc(d.developer_name)}</strong> (ID ${d.developer_id})
+          ${d.steam_id ? '<br>Linked user: ' + d.steam_id : ''}<br><br>Games:<br>${games}</div>`;
+      } else if (b.dataset.act === 'edit') {
+        devEditing = id;
+        $('devIdIn').value = id; $('devIdIn').disabled = true;
+        $('devSteamIn').value = b.dataset.steam; $('devSteamIn').disabled = true;
+        $('devNameIn').value = b.dataset.name;
+        $('devSave').textContent = 'Save name';
+        $('devCancel').hidden = false;
+        $('devNameIn').focus();
+      } else if (b.dataset.act === 'del') {
+        if (!confirm('Delete developer ' + id + '?')) return;
+        await send('/api/developers/' + id, 'DELETE');
+        say('devMsg', 'Developer deleted.');
+        $('devProfile').innerHTML = '';
+        renderDevelopers();
+      }
+    } catch (err) { say('devMsg', err.message, true); }
+  });
+
+  // =====================================================================
+  // USERS (Aquino)
+  // =====================================================================
   let editingId = null;
-  const userMsg = (text, isError) => {
-    const m = document.getElementById('userMsg');
-    m.textContent = text; m.className = 'msg' + (isError ? ' error' : '');
-  };
+  const userMsg = (text, isError) => say('userMsg', text, isError);
 
   function resetUserForm() {
     editingId = null;
-    document.getElementById('uSteamId').value = '';
-    document.getElementById('uSteamId').disabled = false;
-    document.getElementById('uName').value = '';
-    document.getElementById('uSave').textContent = 'Add user';
-    document.getElementById('uCancel').hidden = true;
+    $('uSteamId').value = '';
+    $('uSteamId').disabled = false;
+    $('uName').value = '';
+    $('uSave').textContent = 'Add user';
+    $('uCancel').hidden = true;
   }
 
   async function renderUsers() {
     try {
-      const sort = document.getElementById('userSort').value;
-      const q = encodeURIComponent(document.getElementById('userSearch').value.trim());
-      const users = await api('/api/users?sort=' + sort + '&q=' + q);
-      document.getElementById('userTable').innerHTML = buildTable(users, [
+      const q = encodeURIComponent($('userSearch').value.trim());
+      const users = await api('/api/users?sort=' + $('userSort').value + '&q=' + q);
+      $('userTable').innerHTML = buildTable(users, [
         ['Steam ID', u => u.steam_id],
         ['Username', u => esc(u.username)],
         ['', u => `<div class="actions">
@@ -335,21 +711,21 @@
     } catch (e) { userMsg(e.message, true); }
   }
 
-  document.getElementById('userSort').addEventListener('change', renderUsers);
+  $('userSort').addEventListener('change', renderUsers);
   let searchTimer;
-  document.getElementById('userSearch').addEventListener('input', () => {
+  $('userSearch').addEventListener('input', () => {
     clearTimeout(searchTimer); searchTimer = setTimeout(renderUsers, 250);
   });
 
-  document.getElementById('uSave').addEventListener('click', async () => {
-    const steam_id = Number(document.getElementById('uSteamId').value);
-    const username = document.getElementById('uName').value.trim();
+  $('uSave').addEventListener('click', async () => {
+    const steam_id = $('uSteamId').value;
+    const username = $('uName').value.trim();
     try {
       if (editingId) {
-        await api('/api/users/' + editingId, { method: 'PUT', body: JSON.stringify({ username }) });
+        await send('/api/users/' + editingId, 'PUT', { username });
         userMsg('Username updated.');
       } else {
-        await api('/api/users', { method: 'POST', body: JSON.stringify({ steam_id, username }) });
+        await send('/api/users', 'POST', { steam_id, username });
         userMsg('User added.');
       }
       resetUserForm();
@@ -357,56 +733,67 @@
     } catch (e) { userMsg(e.message, true); }
   });
 
-  document.getElementById('uCancel').addEventListener('click', () => { resetUserForm(); userMsg(''); });
+  $('uCancel').addEventListener('click', () => { resetUserForm(); userMsg(''); });
 
-  document.getElementById('userTable').addEventListener('click', async e => {
+  $('userTable').addEventListener('click', async e => {
     const b = e.target.closest('button[data-act]');
     if (!b) return;
     const id = b.dataset.id;
     try {
       if (b.dataset.act === 'view') {
         const u = await api('/api/users/' + id);
-        document.getElementById('userProfile').innerHTML =
+        $('userProfile').innerHTML =
           `<div class="profile"><strong>${esc(u.username)}</strong><br>Steam ID: ${u.steam_id}</div>`;
       } else if (b.dataset.act === 'edit') {
         editingId = id;
-        document.getElementById('uSteamId').value = id;
-        document.getElementById('uSteamId').disabled = true;
-        document.getElementById('uName').value = b.dataset.name;
-        document.getElementById('uSave').textContent = 'Save name';
-        document.getElementById('uCancel').hidden = false;
-        document.getElementById('uName').focus();
+        $('uSteamId').value = id;
+        $('uSteamId').disabled = true;
+        $('uName').value = b.dataset.name;
+        $('uSave').textContent = 'Save name';
+        $('uCancel').hidden = false;
+        $('uName').focus();
       } else if (b.dataset.act === 'del') {
         if (!confirm('Delete user ' + id + '?')) return;
-        await api('/api/users/' + id, { method: 'DELETE' });
+        await send('/api/users/' + id, 'DELETE');
         userMsg('User deleted.');
-        document.getElementById('userProfile').innerHTML = '';
+        $('userProfile').innerHTML = '';
         renderUsers();
       }
     } catch (err) { userMsg(err.message, true); }
   });
 
-  // ---------- LOGIN / SIGN OUT ----------
-  // Prototype only: any non-empty User-ID and password gets you in.
-  // Later this becomes a POST to /api/login on your Express server.
-  document.getElementById('signInBtn').addEventListener('click', () => {
-    const id = document.getElementById('userId').value.trim();
-    const pw = document.getElementById('password').value;
-    const err = document.getElementById('loginError');
+  // =====================================================================
+  // LOGIN / SIGN OUT
+  // The User-ID must be a Steam ID in the users table.
+  // Prototype only: any password is accepted (no password column yet).
+  // =====================================================================
+  async function signIn() {
+    const id = $('userId').value.trim();
+    const pw = $('password').value;
+    const err = $('loginError');
     if (!id || !pw) { err.textContent = 'Enter your User-ID and password.'; return; }
-    err.textContent = '';
-    currentUser = id;
-    document.getElementById('welcomeText').textContent = 'Welcome ' + id + ',';
-    showScreen('menu');
-  });
+    try {
+      currentUser = await api('/api/users/' + encodeURIComponent(id));
+      err.textContent = '';
+      $('welcomeText').textContent = 'Welcome ' + currentUser.username + ',';
+      showScreen('menu');
+    } catch (e) {
+      err.textContent = e.message === 'User not found.' ? 'No user with that User-ID.' : e.message;
+    }
+  }
 
-  document.getElementById('signOutBtn').addEventListener('click', () => {
+  $('signInBtn').addEventListener('click', signIn);
+  $('password').addEventListener('keydown', e => { if (e.key === 'Enter') signIn(); });
+
+  $('signOutBtn').addEventListener('click', () => {
     currentUser = null;
-    document.getElementById('userId').value = '';
-    document.getElementById('password').value = '';
+    libRange = null;
+    $('userId').value = '';
+    $('password').value = '';
     showScreen('login');
   });
 </script>
+<!-- Transactions, Transaction details and Reports screens (Narvasa and group) -->
 <script src="transactions-screen.js"></script>
 <script src="transaction-detail-screen.js"></script>
 <script src="reports-screen.js"></script>

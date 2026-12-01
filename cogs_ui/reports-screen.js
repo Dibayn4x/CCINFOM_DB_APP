@@ -45,13 +45,13 @@
        <div class="field"><label for="rpLibDev">Developer</label>
          <select id="rpLibDev"><option value="">All developers</option></select></div>`) +
     wrap('rpGenre', 'Games by genre',
-      dates('rpGenre', '', '') +
+      dates('rpGenre', '2000-01-01', today) +
       `<div class="field"><label for="rpGenreSel">Genre</label>
          <select id="rpGenreSel"><option value="">All genres</option></select></div>`) +
     wrap('rpOwn', 'Game ownership',
       `<div class="field"><label for="rpOwnUser">Steam ID (optional)</label>
          <input id="rpOwnUser" inputmode="numeric" autocomplete="off"></div>` +
-      dates('rpOwn', '', '')) +
+      dates('rpOwn', '2000-01-01', today)) +
     wrap('rpBuy', 'Purchases per game',
       dates('rpBuy', '2000-01-01', today) +
       `<div class="field"><label for="rpBuySort">Sort by</label>
