@@ -5,7 +5,7 @@
 
 const express = require('express');
 
-const pool = require('../db');
+const pool = require('../db'); 
 const router = express.Router();
 const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
 
@@ -106,6 +106,41 @@ router.get('/purchases', async (req, res) => {
       grand_total_purchases: out.reduce((s, r) => s + r.purchases, 0),
       overall_revenue: out.reduce((s, r) => s + r.total_paid, 0),
     });
+  } catch (e) { fail(res, e); }
+});
+
+// ---- developers list for the dropdown ----
+router.get('/developers', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT developer_id, developer_name FROM developers ORDER BY developer_name');
+    res.json(rows);
+  } catch (e) { fail(res, e); }
+});
+
+// ---- Game Library Report ----
+// GET /api/reports/library?start=&end=&genre=&status=&developer_id=
+// Date range required; genre, status and developer are optional.
+router.get('/library', async (req, res) => {
+  try {
+    const { start, end } = readRange(req.query, true);
+    let sql = `SELECT g.game_id, g.game_name, g.genre, g.status,
+                      DATE_FORMAT(g.release_date, '%Y-%m-%d') AS release_date, d.developer_name
+               FROM games g JOIN developers d ON d.developer_id = g.developer_id
+               WHERE g.release_date BETWEEN ? AND ? `;
+    const p = [start, end];
+    if (req.query.genre) { sql += 'AND g.genre = ? '; p.push(req.query.genre); }
+    if (req.query.status) {
+      if (!['Available', 'Unavailable'].includes(req.query.status)) throw new Error('Status must be Available or Unavailable.');
+      sql += 'AND g.status = ? '; p.push(req.query.status);
+    }
+    if (req.query.developer_id) {
+      const id = Number(req.query.developer_id);
+      if (!Number.isInteger(id)) throw new Error('Developer must be a whole number.');
+      sql += 'AND g.developer_id = ? '; p.push(id);
+    }
+    sql += 'ORDER BY g.release_date ASC, g.game_name ASC';
+    const [rows] = await pool.query(sql, p);
+    res.json(rows);
   } catch (e) { fail(res, e); }
 });
 

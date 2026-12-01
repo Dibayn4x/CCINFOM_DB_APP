@@ -36,6 +36,14 @@
     </section>`;
 
   const html =
+    wrap('rpLib', 'Game library',
+      dates('rpLib', '2000-01-01', today) +
+      `<div class="field"><label for="rpLibGenre">Genre</label>
+         <select id="rpLibGenre"><option value="">All genres</option></select></div>
+       <div class="field"><label for="rpLibStatus">Status</label>
+         <select id="rpLibStatus"><option value="">Any status</option><option>Available</option><option>Unavailable</option></select></div>
+       <div class="field"><label for="rpLibDev">Developer</label>
+         <select id="rpLibDev"><option value="">All developers</option></select></div>`) +
     wrap('rpGenre', 'Games by genre',
       dates('rpGenre', '', '') +
       `<div class="field"><label for="rpGenreSel">Genre</label>
@@ -52,7 +60,7 @@
 
   // ---------- menu buttons ----------
   const signOut = document.getElementById('signOutBtn');
-  [['rpGenre', 'Games by genre'], ['rpOwn', 'Game ownership'], ['rpBuy', 'Purchase report']].forEach(([id, label]) => {
+  [['rpLib', 'Game library'], ['rpGenre', 'Games by genre'], ['rpOwn', 'Game ownership'], ['rpBuy', 'Purchase report']].forEach(([id, label]) => {
     const b = document.createElement('button');
     b.className = 'btn'; b.textContent = label;
     b.addEventListener('click', () => showScreen(id));
@@ -67,6 +75,24 @@
     m.textContent = text; m.className = 'msg' + (isErr ? ' error' : '');
   };
   const qs = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+
+  // ---------- Game Library report ----------
+  async function runLib() {
+    try {
+      msg('rpLib', '');
+      const rows = await api('/api/reports/library?' + qs({
+        start: val('rpLibStart'), end: val('rpLibEnd'), genre: val('rpLibGenre'),
+        status: val('rpLibStatus'), developer_id: val('rpLibDev') }));
+      document.getElementById('rpLibOut').innerHTML = buildTable(rows, [
+        ['ID', r => r.game_id],
+        ['Game', r => esc(r.game_name)],
+        ['Genre', r => esc(r.genre)],
+        ['Status', r => r.status],
+        ['Release date', r => r.release_date],
+        ['Developer', r => esc(r.developer_name)],
+      ]);
+    } catch (e) { msg('rpLib', e.message, true); }
+  }
 
   // ---------- Genre report ----------
   async function runGenre() {
@@ -119,6 +145,7 @@
     } catch (e) { msg('rpBuy', e.message, true); }
   }
 
+  document.getElementById('rpLibRun').addEventListener('click', runLib);
   document.getElementById('rpGenreRun').addEventListener('click', runGenre);
   document.getElementById('rpOwnRun').addEventListener('click', runOwn);
   document.getElementById('rpBuyRun').addEventListener('click', runBuy);
@@ -128,16 +155,26 @@
   const baseShow = showScreen;
   showScreen = function (id) {
     baseShow(id);
+    if (id === 'rpLib') Promise.all([loadGenres(), loadDevs()]).then(runLib);
     if (id === 'rpGenre') loadGenres().then(runGenre);
     if (id === 'rpOwn') runOwn();
     if (id === 'rpBuy') runBuy();
   };
 
   async function loadGenres() {
-    const sel = document.getElementById('rpGenreSel');
+    const sels = [document.getElementById('rpGenreSel'), document.getElementById('rpLibGenre')];
+    if (sels[0].options.length > 1) return;
+    try {
+      const genres = await api('/api/reports/genres');
+      sels.forEach(sel => genres.forEach(g => sel.add(new Option(g, g))));
+    } catch (e) { msg('rpGenre', e.message, true); }
+  }
+
+  async function loadDevs() {
+    const sel = document.getElementById('rpLibDev');
     if (sel.options.length > 1) return;
     try {
-      (await api('/api/reports/genres')).forEach(g => sel.add(new Option(g, g)));
-    } catch (e) { msg('rpGenre', e.message, true); }
+      (await api('/api/reports/developers')).forEach(d => sel.add(new Option(d.developer_name, d.developer_id)));
+    } catch (e) { msg('rpLib', e.message, true); }
   }
 })();
