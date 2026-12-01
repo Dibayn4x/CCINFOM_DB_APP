@@ -75,6 +75,19 @@
   th { font-family: 'Silkscreen'; font-size: 14px; color: var(--pink); }
   .empty { color: var(--pink); padding: 24px 0; }
 
+  /* USER MANAGEMENT */
+  .user-form { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 20px; }
+  .user-form .field { flex: 1 1 160px; }
+  .user-form label { display: block; font-size: 16px; margin-bottom: 4px; }
+  .user-form input:disabled { opacity: .55; }
+  .btn.small { padding: 8px 18px; font-size: 14px; }
+  .btn.danger { background: #a3174f; }
+  .btn.danger:hover { background: #d61c6b; }
+  .msg { min-height: 24px; margin-bottom: 8px; color: var(--pink); }
+  .msg.error { color: #ff8fa3; }
+  .profile { border: 1px solid var(--pink); border-radius: 16px; padding: 14px 20px; margin-bottom: 16px; }
+  td.actions { display: flex; gap: 8px; }
+
 </style>
 </head>
 <body>
@@ -102,6 +115,7 @@
     <button class="btn" data-go="library">View library</button>
     <button class="btn" data-go="transactions">Transactions</button>
     <button class="btn" data-go="topgames">Top games</button>
+    <button class="btn" data-go="users">Users</button>
     <button class="btn" id="signOutBtn">Sign out</button>
   </div>
 </section>
@@ -148,6 +162,32 @@
   </div>
   <button class="btn back" data-go="menu">Back to menu</button>
 </section>
+
+<!-- USERS -->
+<section id="users" class="screen">
+  <div class="page-head"><h2>Users</h2><hr></div>
+  <div class="panel">
+    <div class="filter-bar">
+      <span class="label">Order:</span>
+      <select id="userSort" aria-label="Sort users">
+        <option value="asc">A to Z</option>
+        <option value="desc">Z to A</option>
+      </select>
+    </div>
+
+    <div class="user-form">
+      <div class="field"><label for="uSteamId">Steam ID</label><input id="uSteamId" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="uName">Username</label><input id="uName" maxlength="50" autocomplete="off"></div>
+      <button class="btn small" id="uSave">Add user</button>
+      <button class="btn small" id="uCancel" hidden>Cancel</button>
+    </div>
+    <div class="msg" id="userMsg" role="status"></div>
+    <div id="userProfile"></div>
+    <div id="userTable"></div>
+  </div>
+  <button class="btn back" data-go="menu">Back to menu</button>
+</section>
+
 <script>
   // ---------- TEST DATA TINGZ ----------
   const mockLibrary = [
@@ -169,8 +209,6 @@
     { game_id: 1, game_name: 'Hollow Knight', genre: 'Souls-Like', date_added: '2023-03-14', lib_status: 'Available' },
     { game_id: 2, game_name: 'Celeste', genre: 'Platformer', date_added: '2025-02-02', lib_status: 'Available' },
     { game_id: 3, game_name: 'Stardew Valley', genre: 'Simulation', date_added: '2024-12-25', lib_status: 'Available' },
-
-
   ];
 
   const mockTransactions = [
@@ -194,6 +232,7 @@
     if (id === 'library') renderLibrary();
     if (id === 'transactions') renderTransactions();
     if (id === 'topgames') renderTopGames();
+    if (id === 'users') renderUsers();
   }
 
   document.querySelectorAll('[data-go]').forEach(btn => {
@@ -250,6 +289,93 @@
 
   document.getElementById('libraryFilter').addEventListener('change', renderLibrary);
   document.getElementById('transactionFilter').addEventListener('change', renderTransactions);
+
+  // ---------- USER MANAGEMENT (talks to the Express API) ----------
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  async function api(url, opts = {}) {
+    const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Request failed.');
+    return data;
+  }
+
+  let editingId = null;
+  const userMsg = (text, isError) => {
+    const m = document.getElementById('userMsg');
+    m.textContent = text; m.className = 'msg' + (isError ? ' error' : '');
+  };
+
+  function resetUserForm() {
+    editingId = null;
+    document.getElementById('uSteamId').value = '';
+    document.getElementById('uSteamId').disabled = false;
+    document.getElementById('uName').value = '';
+    document.getElementById('uSave').textContent = 'Add user';
+    document.getElementById('uCancel').hidden = true;
+  }
+
+  async function renderUsers() {
+    try {
+      const sort = document.getElementById('userSort').value;
+      const users = await api('/api/users?sort=' + sort);
+      document.getElementById('userTable').innerHTML = buildTable(users, [
+        ['Steam ID', u => u.steam_id],
+        ['Username', u => esc(u.username)],
+        ['', u => `<div class="actions">
+          <button class="btn small" data-act="view" data-id="${u.steam_id}">View</button>
+          <button class="btn small" data-act="edit" data-id="${u.steam_id}" data-name="${esc(u.username)}">Rename</button>
+          <button class="btn small danger" data-act="del" data-id="${u.steam_id}">Delete</button></div>`],
+      ]);
+    } catch (e) { userMsg(e.message, true); }
+  }
+
+  document.getElementById('userSort').addEventListener('change', renderUsers);
+
+  document.getElementById('uSave').addEventListener('click', async () => {
+    const steam_id = Number(document.getElementById('uSteamId').value);
+    const username = document.getElementById('uName').value.trim();
+    try {
+      if (editingId) {
+        await api('/api/users/' + editingId, { method: 'PUT', body: JSON.stringify({ username }) });
+        userMsg('Username updated.');
+      } else {
+        await api('/api/users', { method: 'POST', body: JSON.stringify({ steam_id, username }) });
+        userMsg('User added.');
+      }
+      resetUserForm();
+      renderUsers();
+    } catch (e) { userMsg(e.message, true); }
+  });
+
+  document.getElementById('uCancel').addEventListener('click', () => { resetUserForm(); userMsg(''); });
+
+  document.getElementById('userTable').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const id = b.dataset.id;
+    try {
+      if (b.dataset.act === 'view') {
+        const u = await api('/api/users/' + id);
+        document.getElementById('userProfile').innerHTML =
+          `<div class="profile"><strong>${esc(u.username)}</strong><br>Steam ID: ${u.steam_id}</div>`;
+      } else if (b.dataset.act === 'edit') {
+        editingId = id;
+        document.getElementById('uSteamId').value = id;
+        document.getElementById('uSteamId').disabled = true;
+        document.getElementById('uName').value = b.dataset.name;
+        document.getElementById('uSave').textContent = 'Save name';
+        document.getElementById('uCancel').hidden = false;
+        document.getElementById('uName').focus();
+      } else if (b.dataset.act === 'del') {
+        if (!confirm('Delete user ' + id + '?')) return;
+        await api('/api/users/' + id, { method: 'DELETE' });
+        userMsg('User deleted.');
+        document.getElementById('userProfile').innerHTML = '';
+        renderUsers();
+      }
+    } catch (err) { userMsg(err.message, true); }
+  });
 
   // ---------- LOGIN / SIGN OUT ----------
   // Prototype only: any non-empty User-ID and password gets you in.
